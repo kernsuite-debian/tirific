@@ -1,1 +1,3 @@
-bin/* usr/bin
+bin/tirific usr/bin
+bin/tirific.def usr/share/tirific/examples
+bin/eso121-g6.fits usr/share/tirific/examples

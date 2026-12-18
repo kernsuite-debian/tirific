@@ -9,7 +9,7 @@ Build-Depends:
  gfortran,
  libfftw3-dev,
  libgiza0,
- libgsl0-dev,
+ libgsl-dev,
  libreadline-dev,
  libx11-dev,
  wcslib-dev

@@ -1,0 +1,52 @@
+Description: Build with GCC 15 (C23)
+ Declare printfun with its real argument type (empty () now means no
+ arguments) and include qfits_tools.h where qfits_query_n_ext is used.
+Author: KERN packaging <packaging@kernsuite.info>
+Forwarded: no
+---
+Index: tirific/gft/pswarm.h
+===================================================================
+--- tirific.orig/gft/pswarm.h
++++ tirific/gft/pswarm.h
+@@ -75,6 +75,8 @@ enum { /* Status and exit codes */
+ op
+ */
+ /* ------------------------------------------------------------ */
++struct pswarm_swarm;
++
+ typedef struct pswarm_options 
+ {
+   /** @brief swarm size */
+@@ -112,7 +114,7 @@ typedef struct pswarm_options
+   /** @brief print information each IPrint iterations */
+   /* int IPrint;                      				     */
+   /** @brief process pswarm_swarm members status and statusm, usually conditional print, by default pswarm_standardprint() */
+-  int (*printfun)();               				    
++  int (*printfun)(struct pswarm_swarm *);
+   /** @brief Switch: objective function called with a vector of points */
+   int vectorized;                  				    
+   /** @brief Input seed for quasi-rng */
+Index: tirific/qfits-6.2.0/main/dtfits.c
+===================================================================
+--- tirific.orig/qfits-6.2.0/main/dtfits.c
++++ tirific/qfits-6.2.0/main/dtfits.c
+@@ -33,6 +33,7 @@
+ #include <string.h>
+ 
+ #include "qfits_table.h"
++#include "qfits_tools.h"
+ 
+ /*-----------------------------------------------------------------------------
+                                    Define
+Index: tirific/qfits-6.2.0/main/qextract.c
+===================================================================
+--- tirific.orig/qfits-6.2.0/main/qextract.c
++++ tirific/qfits-6.2.0/main/qextract.c
+@@ -30,6 +30,7 @@
+  -----------------------------------------------------------------------------*/
+ 
+ #include "qfits_table.h" 
++#include "qfits_tools.h"
+ #include "qfits_image.h" 
+ #include "qfits_rw.h" 
+ 

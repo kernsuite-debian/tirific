@@ -1,3 +1,13 @@
+tirific (2.3.11-2kern1) resolute; urgency=medium
+
+  [ Athanaseus Javas Ramaila ]
+  * Build for resolute.
+  * libgsl0-dev is now libgsl-dev.
+  * Fix the build with GCC 15.
+  * Install the example data in /usr/share/tirific/examples, not /usr/bin.
+
+ -- KERN packaging <packaging@kernsuite.info>  Fri, 18 Dec 2026 12:30:25 +0200
+
 tirific (2.3.11-1kern5) noble; urgency=medium
 
   [ Athanaseus Javas Ramaila ]
